@@ -1,36 +1,105 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# BloomBet — Betting Intelligence Terminal
 
-## Getting Started
+A Bloomberg-style sports betting intelligence terminal for finding market inefficiencies, calculating risk-adjusted bet sizing, and generating manual execution tickets.
 
-First, run the development server:
+**Not financial advice. Does not guarantee profits. Bet responsibly.**
+
+---
+
+## Features
+
+| Module | Description |
+|--------|-------------|
+| **Dashboard** | Live odds table, arb/EV summary, bankroll snapshot |
+| **Arb Scanner** | Real-time arbitrage detection with stake splits and execution tickets |
+| **+EV Scanner** | Positive expected value detection using consensus/sharp lines as reference |
+| **Promo Optimizer** | Indiana signup bonus tracker + free bet conversion calculator |
+| **Bet Tracker** | Log bets, track P/L, chart ROI, measure closing line value |
+| **Bankroll Manager** | Kelly sizing calculator, daily stop-loss, risk limits |
+| **AI Analyst** | Conservative math-first explanation of each opportunity |
+
+---
+
+## Setup
+
+### 1. Install dependencies
+
+```bash
+npm install
+```
+
+### 2. Configure environment
+
+```bash
+cp .env.example .env.local
+```
+
+Edit `.env.local`:
+
+```env
+# Required for live odds (free tier at the-odds-api.com)
+ODDS_API_KEY=your_key_here
+
+# Required for Supabase (optional for local dev — app works without it)
+NEXT_PUBLIC_SUPABASE_URL=your_url
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your_anon_key
+
+# Optional — AI explanation panel
+ANTHROPIC_API_KEY=sk-ant-...
+```
+
+Without `ODDS_API_KEY`, the app runs on realistic mock data automatically.
+
+### 3. Set up database (optional)
+
+If you want to persist bets and promos, create a Supabase project and run:
+
+```bash
+# In Supabase SQL editor, paste the contents of:
+supabase/schema.sql
+```
+
+### 4. Run
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## The Odds API
 
-## Learn More
+Get a free key at the-odds-api.com. Free tier: 500 requests/month.
+Paid tiers start at ~$10/month for real-time polling.
 
-To learn more about Next.js, take a look at the following resources:
+---
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Running tests
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+npm test
+```
 
-## Deploy on Vercel
+---
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Indiana sportsbooks covered
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+DraftKings, FanDuel, BetMGM, Caesars, BetRivers, Fanatics, ESPN BET, Bet365, Hard Rock
+
+---
+
+## Strategy priority (for sub-$500 bankroll)
+
+1. **Promo farming first** — ~$1,200-2,000 in extractable EV from Indiana signup bonuses. Zero edge required.
+2. **Arbitrage** — guaranteed per-bet profit, but accounts get limited fast.
+3. **+EV betting** — long-term edge but requires 500+ bets to converge. Heavy variance.
+
+---
+
+## Disclaimer
+
+This tool identifies statistical inefficiencies in betting markets. It does not guarantee profits.
+Sportsbooks can change lines at any time. Accounts that win consistently get limited.
+Only bet amounts you can afford to lose. Gambling can be addictive — gamble responsibly.
