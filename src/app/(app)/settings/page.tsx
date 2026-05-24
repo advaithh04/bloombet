@@ -45,17 +45,17 @@ export default function SettingsPage() {
   const [alertMinArb, setAlertMinArb] = useState<number>(saved?.alertMinArb ?? 0.5);
   const [alertMinEV, setAlertMinEV] = useState<number>(saved?.alertMinEV ?? 3);
   const [oddsApiKey, setOddsApiKey] = useState<string>(saved?.oddsApiKey ?? "");
-  const [anthropicKey, setAnthropicKey] = useState<string>(saved?.anthropicKey ?? "");
+  const [aiApiKey, setAiApiKey] = useState<string>(saved?.aiApiKey ?? "");
   const [saved_, setSaved_] = useState(false);
 
   useEffect(() => {
     localStorage.setItem("bloombet_settings", JSON.stringify({
-      paperMode, enabledBooks, bankroll, alertMinArb, alertMinEV, oddsApiKey, anthropicKey,
+      paperMode, enabledBooks, bankroll, alertMinArb, alertMinEV, oddsApiKey, aiApiKey,
     }));
     setSaved_(true);
     const t = setTimeout(() => setSaved_(false), 1200);
     return () => clearTimeout(t);
-  }, [paperMode, enabledBooks, bankroll, alertMinArb, alertMinEV, oddsApiKey, anthropicKey]);
+  }, [paperMode, enabledBooks, bankroll, alertMinArb, alertMinEV, oddsApiKey, aiApiKey]);
 
   function toggleBook(key: string) {
     setEnabledBooks((prev) => prev.includes(key) ? prev.filter((k) => k !== key) : [...prev, key]);
@@ -175,11 +175,11 @@ export default function SettingsPage() {
                 hint: "Free tier: 500 requests/month. Set in .env.local as ODDS_API_KEY.",
               },
               {
-                label: "Anthropic API Key (AI explanations)",
-                value: anthropicKey,
-                set: setAnthropicKey,
-                placeholder: "sk-ant-...",
-                hint: "Optional. Set as ANTHROPIC_API_KEY in .env.local. Falls back to rule-based explanations.",
+                label: "AI Analyst API Key",
+                value: aiApiKey,
+                set: setAiApiKey,
+                placeholder: "sk-...",
+                hint: "Optional. Set as AI_API_KEY in .env.local. Falls back to rule-based explanations if not set.",
               },
             ].map(({ label, value, set, placeholder, hint }) => (
               <div key={label}>

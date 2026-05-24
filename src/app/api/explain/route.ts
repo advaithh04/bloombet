@@ -2,25 +2,25 @@ import { NextRequest, NextResponse } from "next/server";
 import { formatCurrency, formatPct, formatOdds } from "@/lib/utils";
 
 // AI explanation layer — conservative, math-first, no guarantee of outcome.
-// Falls back to rule-based explanation if no Anthropic key is configured.
+// Falls back to rule-based explanation if no AI API key is configured.
 
 export async function POST(req: NextRequest) {
   const { opportunity, type } = await req.json();
 
   const ruleBasedExplanation = generateRuleBasedExplanation(opportunity, type);
 
-  const apiKey = process.env.ANTHROPIC_API_KEY;
+  const apiKey = process.env.AI_API_KEY;
   if (!apiKey) {
     return NextResponse.json({ explanation: ruleBasedExplanation });
   }
 
   try {
     const prompt = buildPrompt(opportunity, type);
-    const { Anthropic } = await import("@anthropic-ai/sdk");
-    const anthropic = new Anthropic({ apiKey });
+    const { default: Anthropic } = await import("@anthropic-ai/sdk");
+    const client = new Anthropic({ apiKey });
 
-    const message = await anthropic.messages.create({
-      model: "claude-haiku-4-5-20251001",
+    const message = await client.messages.create({
+      model: "claude-haiku-4-5",
       max_tokens: 400,
       messages: [{ role: "user", content: prompt }],
     });
@@ -30,7 +30,7 @@ export async function POST(req: NextRequest) {
 
     return NextResponse.json({ explanation: text });
   } catch (err) {
-    console.error("AI explanation error:", err);
+    console.error("Analyst explanation error:", err);
     return NextResponse.json({ explanation: ruleBasedExplanation });
   }
 }
